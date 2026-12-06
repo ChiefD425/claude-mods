@@ -33,7 +33,7 @@ The list should show `model-router@triforce-mods`, version 1.0.0, enabled. Claud
 
 | Plugin | What it does | Needs |
 | --- | --- | --- |
-| [`model-router`](model-router) | Sorts each turn by difficulty (mechanical, ordinary, hard) and sets reasoning effort to match. Logs every decision to `~/.claude/mods/model-router/`, never prompt text. It can switch the model too. That is off by default, because a model switch resets the prompt cache. | Nothing |
+| [`model-router`](model-router) | Sorts each turn by difficulty (mechanical, ordinary, hard) and sets reasoning effort to match. Logs every decision to `~/.claude/mods/model-router/`, never prompt text. It can switch the model too. That is off by default, because a model switch resets the prompt cache. `node model-router/scripts/savings.mjs` totals what your subagents cost against the main model. | Nothing |
 | [`cache-keeper`](cache-keeper) | Nate Herk's Cache Keeper plus my auto handoff. Before the prompt cache expires, an idle chat over 150k tokens writes its own handoff. `/handoff` writes one on demand, so you can clear the chat and pick up from it. `/cache autohandoff on\|off` flips the automatic one. [Sync between machines](#syncing-handoffs-between-machines) is optional. | Nothing, or git if you sync |
 | [`session-capture`](session-capture) | Writes a small handoff after every reply. It reads context-mode's database and git, with no model call. The next fresh chat in the same project gets the newest one. Automatic. | Python 3, git, the [context-mode](https://github.com/mksglu/context-mode) plugin |
 | [`cerebro-panel`](cerebro-panel) | `/cerebro` shows or hides a pane: Claude sub-agents, live and recent swarm runs, Claude usage. With `agy` installed it also lists direct `agy --print` calls as "Gemini subagents" and shows Gemini quota. It opens itself at session start. `/cerebro resume [n]` puts a saved handoff in the prompt box. | Nothing. It works without `agy`, and the Gemini parts need it. Reads `~/.cerebro/` |
@@ -49,7 +49,7 @@ To turn `model-router`, `session-capture` or `cerebro-panel` off in every chat, 
 - I built these for my own setup. I develop and test on Linux. The test suites and `claude plugin validate` pass. Windows paths are covered by mocked tests only.
 - `model-router`, `mods-sync`, `litedoc` and `context-weather` installed cleanly from this repo. The other four haven't been installed on a clean machine.
 - `agy` is only useful with the Antigravity CLI, and `cerebro-panel` shows its Gemini parts only with it. `session-capture` does nothing without context-mode.
-- Run the tests from the repo root: `claude plugin test cerebro-panel` (also `model-router`, `session-capture`), `python3 -I agy/skills/agy/scripts/test_mini_cerebro.py`, `python3 -m unittest discover -s session-capture/tests`, `node --test cache-keeper/tests/sync.test.mjs`.
+- Run the tests from the repo root: `claude plugin test cerebro-panel` (also `model-router`, `session-capture`), `python3 -I agy/skills/agy/scripts/test_mini_cerebro.py`, `python3 -m unittest discover -s session-capture/tests`, `node --test cache-keeper/tests/sync.test.mjs`, `node --test model-router/scripts/savings.test.mjs`.
 
 ## Syncing handoffs between machines
 

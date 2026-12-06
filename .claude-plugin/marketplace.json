@@ -28,7 +28,7 @@
     {
       "name": "model-router",
       "source": "./model-router",
-      "description": "Classifies each turn (mechanical, ordinary, hard) and routes reasoning effort, and optionally the model, to match. Logs every decision to ~/.claude/mods/model-router/ (no prompt text) and notes model, effort, tokens and cost when a subagent returns."
+      "description": "Classifies each turn (mechanical, ordinary, hard) and routes reasoning effort, and optionally the model, to match. Logs every decision to ~/.claude/mods/model-router/ (no prompt text) and notes model, effort, tokens and cost when a subagent returns. scripts/savings.mjs totals the logged subagent costs against the main model."
     },
     {
       "name": "session-capture",
