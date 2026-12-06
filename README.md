@@ -1,8 +1,8 @@
 # triforce-mods
 
 triforce-mods is a [Claude Code](https://claude.com/claude-code) plugin marketplace that sets reasoning effort per
-turn, writes session handoffs for you, shows delegated agent work in a panel, and runs the Antigravity CLI (`agy`)
-as a checked worker.
+turn, writes session handoffs for you, shows delegated agent work in a panel, and (optionally) runs the Antigravity
+CLI (`agy`) as a checked worker.
 
 Easy turns shouldn't run at hard-turn effort, a fresh chat shouldn't start from nothing, and work you hand to
 other agents should be visible while it runs. These six plugins are what I use for that every day. Each installs
