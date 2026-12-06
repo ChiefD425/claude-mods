@@ -6,7 +6,8 @@ as a checked worker.
 
 Easy turns shouldn't run at hard-turn effort, a fresh chat shouldn't start from nothing, and work you hand to
 other agents should be visible while it runs. These six plugins are what I use for that every day. Each installs
-on its own, so take only the ones you want.
+on its own, so take only the ones you want. Only `agy` needs the Antigravity CLI; the other five work without it, and
+`cerebro-panel` shows its Gemini sections only if you use it.
 
 ## Install
 
@@ -27,7 +28,7 @@ Code so the plugin loads. Swap `model-router` for any plugin below.
 | [`model-router`](model-router) | Classifies each turn (mechanical, ordinary, hard) and sets reasoning effort to match. Logs each decision to `~/.claude/mods/model-router/`, never prompt text. It can also switch the model, but that is off by default because a model switch resets the prompt cache. | Nothing |
 | [`cache-keeper`](cache-keeper) | Nate Herk's Cache Keeper plus auto handoff: before the prompt cache expires, an idle chat over 150k tokens writes its own session handoff. `/handoff` writes one on demand so you can clear the chat and continue from it; `/cache autohandoff on\|off` turns the automatic one on or off. Optional [sync between machines](#syncing-handoffs-between-machines). | Nothing; git for sync |
 | [`session-capture`](session-capture) | Writes a small handoff after every reply, from context-mode's database plus git (no model call), and gives the newest one to the next fresh chat in the same project. Automatic. | Python 3, git, the [context-mode](https://github.com/mksglu/context-mode) plugin |
-| [`cerebro-panel`](cerebro-panel) | `/cerebro` shows or hides a pane with live and recent swarm runs, direct `agy --print` calls, Claude sub-agents, and Gemini and Claude quota. It opens itself at session start. `/cerebro resume [n]` puts a saved session handoff in the prompt box. | Nothing required; the Gemini quota and `agy` call cards need `agy`. Reads `~/.cerebro/` |
+| [`cerebro-panel`](cerebro-panel) | `/cerebro` shows or hides a pane with live and recent swarm runs, direct `agy --print` calls, Claude sub-agents, and Gemini and Claude quota. It opens itself at session start. `/cerebro resume [n]` puts a saved session handoff in the prompt box. | Works without `agy`; the Gemini quota and `agy` call sections appear only if you use it. Reads `~/.cerebro/` |
 | [`agy`](agy) | Rules and spec-driven dispatch for `agy` as a skill, `agy-print.js` (logs each call for the panel), and [`mini_cerebro.py`](agy/skills/agy/scripts/mini_cerebro.py), a swarm runner that believes a task only when its check command exits 0. `python mini_cerebro.py lint swarm.json` checks a manifest; `python mini_cerebro.py swarm.json --max-parallel 2` runs it. [`example-swarm.json`](agy/skills/agy/scripts/example-swarm.json) is a starting manifest. | The `agy` CLI, installed and signed in; Python 3; Node; git |
 | [`mods-sync`](mods-sync) | At session start, in the background, pulls `~/triforce-mods`, `~/.claude/triforce-mods` and any clone listed in `~/.config/mods-sync/repos` (one path per line), then refreshes this marketplace and updates the installed plugins. Updates apply next session. | git, the `claude` CLI |
 
@@ -39,8 +40,8 @@ To turn `model-router`, `session-capture` or `cerebro-panel` off in every chat, 
 - I built these for my own setup. They are developed and tested on Linux. The test suites and
   `claude plugin validate` pass, but Windows paths are covered by mocked tests only, and only a clean install of
   `model-router` has been verified from this repo. The other five haven't run on a clean machine.
-- `agy` and the `cerebro-panel` quota cards only help if you use the Antigravity CLI. `session-capture` does
-  nothing without context-mode.
+- `agy` is only useful with the Antigravity CLI, and `cerebro-panel`'s Gemini sections only appear with it.
+  `session-capture` does nothing without context-mode.
 - Run the tests from the repo root: `claude plugin test cerebro-panel` (also `model-router`, `session-capture`),
   `python3 -I agy/skills/agy/scripts/test_mini_cerebro.py`,
   `python3 -m unittest discover -s session-capture/tests`, `node --test cache-keeper/tests/sync.test.mjs`.
