@@ -75,11 +75,11 @@ git must already be able to commit and reach the repo without prompting. Sync ru
 
 ## About
 
-I'm a Delivery Excellence Lead with over 20 years of helping teams navigate change and deliver value. I'm a Scrum Master and Agile Coach by background. I replace delivery guesswork with flow metrics and probabilistic forecasting, and I help teams turn individual AI habits into shared practice.
+I'm Fred Deichler, a Delivery Excellence Lead with over 20 years of helping teams navigate change and deliver value. I'm a Scrum Master and Agile Coach by background. I replace delivery guesswork with flow metrics and probabilistic forecasting, and I help teams turn individual AI habits into shared practice.
 
 I believe growth never stops, for teams and individuals alike. I focus on the small, intentional actions that lead to lasting success.
 
-I write and speak about agile and AI adoption, and my site is [triforceagility.com](https://triforceagility.com). These plugins started as my own setup, and I use all of them.
+I write and speak about agile and AI adoption, and my site is [triforceagility.com](https://triforceagility.com). You can find me on [LinkedIn](https://www.linkedin.com/in/freddeichler). These plugins started as my own setup, and I use all of them.
 
 ## Credits and licence
 
