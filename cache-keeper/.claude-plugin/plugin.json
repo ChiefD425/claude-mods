@@ -1,0 +1,9 @@
+{
+  "name": "cache-keeper",
+  "version": "1.2.1",
+  "description": "Nate Herk's Cache Keeper (MIT) plus auto handoff: a session handoff is written from the warm cache shortly before it expires, with copy/clear/paste. Optional sync of handoffs between machines through your own private git repo. Replaces cache-keeper@nateherk-mods; do not enable both.",
+  "author": {
+    "name": "Nate Herk; auto handoff by Fred Deichler"
+  },
+  "license": "MIT"
+}

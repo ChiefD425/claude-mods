@@ -1,0 +1,70 @@
+{
+  "name": "model-router",
+  "version": "1.0.0",
+  "description": "Classifies each turn (mechanical, ordinary, hard) and routes reasoning effort, and optionally the model, to match. Logs every decision to ~/.claude/mods/model-router/ (no prompt text) and notes model, effort, tokens and cost when a subagent returns.",
+  "userConfig": {
+    "logDecisions": {
+      "type": "boolean",
+      "title": "Log routing decisions",
+      "description": "One JSON line per turn in ~/.claude/mods/model-router/, one file per session. Never holds prompt text.",
+      "default": true
+    },
+    "agentReceipts": {
+      "type": "boolean",
+      "title": "Agent receipts",
+      "description": "When a foreground subagent returns, add a line to its result: model, effort, tokens, cost, and what the same tokens would cost on the main thread's model.",
+      "default": true
+    },
+    "switchModel": {
+      "type": "boolean",
+      "title": "Switch the main model",
+      "description": "Off by default: changing the model between turns resets the prompt cache. Effort routing works without it.",
+      "default": false
+    },
+    "mechanicalModel": {
+      "type": "string",
+      "title": "Model for mechanical turns",
+      "description": "Used only when model switching is on.",
+      "default": "haiku",
+      "options": [
+        "haiku",
+        "sonnet"
+      ]
+    },
+    "hardModel": {
+      "type": "string",
+      "title": "Model for hard turns",
+      "description": "Used only when model switching is on.",
+      "default": "opus",
+      "options": [
+        "opus",
+        "fable"
+      ]
+    },
+    "mechanicalEffort": {
+      "type": "string",
+      "title": "Effort for mechanical turns",
+      "default": "low",
+      "options": [
+        "low",
+        "medium"
+      ],
+      "description": "Reasoning effort when a turn is confidently mechanical. Only ever lowers effort."
+    },
+    "hardEffort": {
+      "type": "string",
+      "title": "Minimum effort for hard turns",
+      "default": "high",
+      "options": [
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "description": "Reasoning effort floor for hard turns. Never lowers a higher session setting."
+    }
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Fred Deichler"
+  }
+}

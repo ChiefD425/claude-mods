@@ -1,0 +1,10 @@
+{
+  "name": "cerebro-panel",
+  "version": "1.0.0",
+  "description": "Cerebro: docked pane (/cerebro) showing live and recent Cerebro runs (mini_cerebro.py and Ringer's ringer.py), direct agy --print calls and sub-agents. Gemini quota comes from polling agy /quota every minute.",
+  "author": {
+    "name": "Fred Deichler"
+  },
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}

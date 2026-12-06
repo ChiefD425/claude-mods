@@ -1,0 +1,9 @@
+{
+  "name": "mods-sync",
+  "version": "1.0.0",
+  "description": "On session startup, pulls ~/triforce-mods, ~/.claude/triforce-mods and any repo listed in ~/.config/mods-sync/repos (one absolute path per line, optional), whichever are git clones, refreshes the triforce-mods marketplace and updates every installed triforce-mods plugin in the background. Updates apply next session. Log: ~/.claude/plugins/triforce-mods-sync.log.",
+  "author": {
+    "name": "Fred Deichler"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "run_name": "example-fixes",
+  "workdir": "C:/Users/YOU/swarms/example-fixes",
+  "max_parallel": 3,
+  "worktrees": true,
+  "repo": "C:/path/to/your/repo",
+  "tasks": [
+    {
+      "key": "fix-parser-null",
+      "task_type": "code-fix",
+      "model": "gemini-4-hydrogen-medium",
+      "spec": "You are a fix worker. Your cwd is a git worktree of the repo; edit files in place. You own ONLY these paths: src/parser.py, tests/test_parser.py. Do not touch anything else, do not run git commit/branch/push. The bug: parse_row() raises on a None cell (src/parser.py, around line 40); it should return an empty string for that cell. Reproduce with: python -m pytest tests/test_parser.py -q. Before finishing, run the same command and make it pass. Write ./fix-summary.md with sections: Summary, Files Changed, Verification, Assumptions (under 300 words). If you cannot fix it inside the owned files, make no speculative edits; explain the blocker in fix-summary.md.",
+      "check": "python \"{cerebro_dir}/check_fix.py\" --owned src/parser.py tests/test_parser.py --verify \"python -m pytest tests/test_parser.py -q\"",
+      "expect_files": ["fix-summary.md"],
+      "timeout_s": 1200
+    },
+    {
+      "key": "review-exporter",
+      "task_type": "code-review",
+      "model": "gemini-4-hydrogen-high",
+      "spec": "You are a read-only reviewer. Never modify, create, or delete anything outside ./report.md. Surface: src/exporter.py and its direct imports only. Dimensions: correctness, error handling, silent-failure risk. Write ./report.md starting with '# Review Report', then '## Findings' (each: '### Finding: <summary>', Evidence with file:line, Impact, Fix, Priority P0-P3, Confidence), then '## Clean' and '## Assumptions'. No invented facts; mark assumptions. Under 800 words.",
+      "check": "python \"{cerebro_dir}/check_report.py\" report.md",
+      "expect_files": ["report.md"],
+      "timeout_s": 1200
+    }
+  ]
+}

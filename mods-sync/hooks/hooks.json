@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "( export GIT_TERMINAL_PROMPT=0; for d in ~/triforce-mods ~/.claude/triforce-mods $(cat ~/.config/mods-sync/repos 2>/dev/null); do [ -d \"$d/.git\" ] && git -C \"$d\" pull --ff-only -q; done; claude plugin marketplace update triforce-mods; for p in $(claude plugin list --json 2>/dev/null | grep -o '\"[a-z0-9-]*@triforce-mods\"' | tr -d '\"' | sort -u); do claude plugin update \"$p\"; done; date ) < /dev/null > ~/.claude/plugins/triforce-mods-sync.log 2>&1 &"
+          }
+        ]
+      }
+    ]
+  }
+}

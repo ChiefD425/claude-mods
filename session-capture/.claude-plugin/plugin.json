@@ -1,0 +1,9 @@
+{
+  "name": "session-capture",
+  "version": "1.0.0",
+  "description": "Writes a small handoff of every session after each reply (from context-mode's DB plus git, no model call) and hands the newest one to the next fresh session in the same project.",
+  "author": {
+    "name": "Fred Deichler"
+  },
+  "license": "MIT"
+}

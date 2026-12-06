@@ -1,0 +1,42 @@
+{
+  "name": "triforce-mods",
+  "description": "Claude Code mods: model routing, session handoff, Cerebro panel, agy workflow, mod syncing",
+  "owner": {
+    "name": "Fred Deichler"
+  },
+  "plugins": [
+    {
+      "name": "agy",
+      "source": "./agy",
+      "description": "The agy (Antigravity CLI) workflow: rules and spec-driven dispatch as a skill, the mini_cerebro swarm runner, and a wrapper that logs each call for Cerebro."
+    },
+    {
+      "name": "cache-keeper",
+      "source": "./cache-keeper",
+      "description": "Nate Herk's Cache Keeper (MIT) plus auto handoff: a session handoff is written from the warm cache shortly before it expires, with copy/clear/paste. Optional sync of handoffs between machines through your own private git repo. Replaces cache-keeper@nateherk-mods; do not enable both."
+    },
+    {
+      "name": "cerebro-panel",
+      "source": "./cerebro-panel",
+      "description": "Cerebro: docked pane (/cerebro) showing live and recent Cerebro runs (mini_cerebro.py and Ringer's ringer.py), direct agy --print calls and sub-agents. Gemini quota comes from polling agy /quota every minute."
+    },
+    {
+      "name": "mods-sync",
+      "source": "./mods-sync",
+      "description": "On session startup, pulls ~/triforce-mods, ~/.claude/triforce-mods and any repo listed in ~/.config/mods-sync/repos (one absolute path per line, optional), whichever are git clones, refreshes the triforce-mods marketplace and updates every installed triforce-mods plugin in the background. Updates apply next session. Log: ~/.claude/plugins/triforce-mods-sync.log."
+    },
+    {
+      "name": "model-router",
+      "source": "./model-router",
+      "description": "Classifies each turn (mechanical, ordinary, hard) and routes reasoning effort, and optionally the model, to match. Logs every decision to ~/.claude/mods/model-router/ (no prompt text) and notes model, effort, tokens and cost when a subagent returns."
+    },
+    {
+      "name": "session-capture",
+      "source": "./session-capture",
+      "description": "Writes a small handoff of every session after each reply (from context-mode's DB plus git, no model call) and hands the newest one to the next fresh session in the same project."
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0"
+  }
+}
