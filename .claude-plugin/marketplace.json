@@ -18,7 +18,7 @@
     {
       "name": "cerebro-panel",
       "source": "./cerebro-panel",
-      "description": "Cerebro: docked pane (/cerebro) showing live and recent Cerebro runs (mini_cerebro.py and Ringer's ringer.py), direct agy --print calls and sub-agents. Gemini quota comes from polling agy /quota every minute."
+      "description": "Cerebro: docked pane (/cerebro) showing live and recent swarm runs (mini_cerebro.py, and Nate B Jones's Ringer) and Claude sub-agents. With the agy CLI installed it also shows direct agy --print calls and Gemini quota (polled every minute); without agy it works as normal and the Gemini parts stay hidden."
     },
     {
       "name": "mods-sync",

@@ -592,6 +592,11 @@ def lint_manifest(m, max_parallel=None):
     return findings
 
 
+def agy_missing(m):
+    """True when the manifest uses the default agy engine (no engine_cmd) and agy is not on PATH."""
+    return isinstance(m, dict) and "engine_cmd" not in m and shutil.which("agy") is None
+
+
 def main():
     # A Windows console is cp1252: check output (e.g. claude's ❯) would crash the summary print.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -608,6 +613,8 @@ def main():
             sys.exit(2)
         par = int(sys.argv[sys.argv.index("--max-parallel") + 1]) if "--max-parallel" in sys.argv else None
         findings = lint_manifest(m, max_parallel=par)
+        if agy_missing(m):
+            findings.insert(0, "manifest: the default engine is agy, which is not on PATH; install agy or set engine_cmd")
         if not findings:
             n = len(m["tasks"]) if isinstance(m, dict) and isinstance(m.get("tasks"), list) else 0
             print(f"lint: clean ({n} tasks)")
@@ -616,6 +623,9 @@ def main():
             print(f"lint: {finding}")
         sys.exit(1)
     m = json.load(open(sys.argv[1], encoding="utf-8"))
+    if agy_missing(m):
+        print("mini_cerebro: agy is not installed and the manifest sets no engine_cmd. Install agy, or set engine_cmd to another worker CLI.", file=sys.stderr)
+        sys.exit(2)
     par = int(sys.argv[sys.argv.index("--max-parallel") + 1]) if "--max-parallel" in sys.argv else m.get("max_parallel", 3)
     for finding in lint_manifest(m, par):
         print(f"lint warning: {finding}", file=sys.stderr)

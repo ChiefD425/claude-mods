@@ -41,16 +41,18 @@ import {
   recordStart,
   subagentTokens,
 } from './subagents'
-import { AgyCard, agyItemFromCall, agyItemFromTask, SubagentCards } from './cards'
+import { AgyCard, agyItemFromCall, agyItemFromTask, GEMINI, SubagentCards } from './cards'
 import {
   asUsed,
   claudeQuotaFrom,
   formatReset,
   isQuotaProcess,
+  nextQuotaPollAt,
   parseQuota,
   QUOTA_COMMAND,
   quotaColor,
   shouldPollQuota,
+  showGeminiCard,
   weeklyQuotaColor,
 } from './quota'
 import type { Quota, QuotaFamily, QuotaWindow } from './quota'
@@ -160,6 +162,7 @@ let latestQuota: Quota | null = null
 let latestClaude: QuotaFamily | null = null
 let quotaPolledAt = 0
 let quotaInFlight = false
+let quotaFailing = false
 export function setSubagentsForTest(list: SubagentView[]): void { subagents = list }
 export function setQuotaForTest(q: Quota | null): void { latestQuota = q }
 
@@ -673,12 +676,14 @@ async function pollQuota($: EngineInterface): Promise<void> {
   }
   quotaInFlight = true
   quotaPolledAt = Date.now()
+  let ok = false
   try {
     const res = await Promise.race([
       $.process.run(QUOTA_COMMAND),
       new Promise<never>((_, rej) => setTimeout(() => rej(new Error('quota poll timed out')), 25000)),
     ])
     const next = parseQuota(res.stdout ?? '')
+    ok = next !== null
     if (next !== null && JSON.stringify(next) !== JSON.stringify(latestQuota)) {
       latestQuota = next
       await update($, quotaVersionAtom, n => n + 1)
@@ -687,6 +692,15 @@ async function pollQuota($: EngineInterface): Promise<void> {
     // Keep last good value on network/timeout failure so panel never shows transient errors
   } finally {
     quotaInFlight = false
+  }
+  quotaPolledAt = nextQuotaPollAt(Date.now(), ok, latestQuota !== null)
+  if (quotaFailing === ok) {
+    quotaFailing = !ok
+    try {
+      await update($, quotaVersionAtom, n => n + 1)
+    } catch {
+      // advisory: a failed redraw nudge never matters
+    }
   }
 }
 
@@ -1238,15 +1252,17 @@ export const register: Register = on => {
       return (
         <Box flexDirection="column" width={w} marginLeft={1}>
           <Box flexDirection="row" gap={1} marginBottom={1}>
-            <QuotaCard
-              title="Gemini used"
-              fam={asUsed(latestQuota?.gemini ?? null)}
-              nowMs={Date.now()}
-              compact={w < 70}
-              used
-              Box={Box}
-              Text={Text}
-            />
+            {showGeminiCard(quotaFailing, !!latestQuota?.gemini) && (
+              <QuotaCard
+                title="Gemini used"
+                fam={asUsed(latestQuota?.gemini ?? null)}
+                nowMs={Date.now()}
+                compact={w < 70}
+                used
+                Box={Box}
+                Text={Text}
+              />
+            )}
             <QuotaCard
               title="Claude used"
               fam={latestClaude}
@@ -1413,7 +1429,7 @@ export const register: Register = on => {
             {!first && <Text dimColor>{'─'.repeat(w)}</Text>}
             {/* Header row */}
             <Box flexDirection="row" justifyContent="space-between" marginBottom={1}>
-              <Text bold>agy · direct</Text>
+              <Text bold color={GEMINI}>Gemini subagents</Text>
               {directCalls.some(c => c.state === 'live')
                 ? chip(`● ${directCalls.filter(c => c.state === 'live').length} live`, 'yellow', Text)
                 : chip('○ idle', 'gray', Text)}
@@ -1447,15 +1463,17 @@ export const register: Register = on => {
             <Text bold>{total === 0 ? '0' : formatTokens(total)}</Text>
             {sessionUsageText !== '' && <Text dimColor wrap="truncate-end">{sessionUsageText}</Text>}
           </Box>
-          <QuotaCard
-            title="Gemini used"
-            fam={asUsed(latestQuota?.gemini ?? null)}
-            nowMs={Date.now()}
-            compact={w < 70}
-            used
-            Box={Box}
-            Text={Text}
-          />
+          {showGeminiCard(quotaFailing, !!latestQuota?.gemini) && (
+            <QuotaCard
+              title="Gemini used"
+              fam={asUsed(latestQuota?.gemini ?? null)}
+              nowMs={Date.now()}
+              compact={w < 70}
+              used
+              Box={Box}
+              Text={Text}
+            />
+          )}
           <QuotaCard
             title="Claude used"
             fam={latestClaude}

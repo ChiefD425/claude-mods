@@ -230,3 +230,15 @@ export function asUsed(fam: QuotaFamily | null): QuotaFamily | null {
   return { fiveHour: flip(fam.fiveHour), weekly: flip(fam.weekly) }
 }
 
+export const QUOTA_RETRY_MS = 600000
+
+/** Value to store as "last polled at". Normal: now. agy failing and no quota held: pushed forward so the next poll is QUOTA_RETRY_MS after now. */
+export function nextQuotaPollAt(nowMs: number, ok: boolean, haveQuota: boolean): number {
+  return !ok && !haveQuota ? nowMs + QUOTA_RETRY_MS - QUOTA_POLL_MS : nowMs
+}
+
+/** Show the Gemini card unless the last poll failed and there is no Gemini quota to show. */
+export function showGeminiCard(failing: boolean, hasGemini: boolean): boolean {
+  return hasGemini || !failing
+}
+

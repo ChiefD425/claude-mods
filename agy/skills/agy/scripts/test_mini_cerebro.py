@@ -768,6 +768,59 @@ def test_active_runs_tolerates_garbage():
         assert json.loads(active.read_text(encoding="utf-8")) == {}
 
 
+def test_agy_missing_helper():
+    with tempfile.TemporaryDirectory() as tmp:
+        old = os.environ.get("PATH")
+        os.environ["PATH"] = tmp
+        try:
+            assert mini_cerebro.agy_missing({"tasks": []}) is True
+            assert mini_cerebro.agy_missing({"tasks": [], "engine_cmd": ["x"]}) is False
+            assert mini_cerebro.agy_missing([]) is False
+        finally:
+            if old is None:
+                del os.environ["PATH"]
+            else:
+                os.environ["PATH"] = old
+
+
+def test_without_agy_cli_gives_clear_errors_and_engine_cmd_still_runs():
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = pathlib.Path(tmp)
+        empty = tmp_path / "empty-bin"
+        empty.mkdir()
+        env = os.environ.copy()
+        env["PATH"] = str(empty)
+
+        default = tmp_path / "default.json"
+        default.write_text(json.dumps(_manifest([_task()])), encoding="utf-8")
+        cp = _run_cli("lint", str(default), env=env)
+        assert cp.returncode == 1 and "agy, which is not on PATH" in cp.stdout, cp.stdout
+        cp = _run_cli(str(default), env=env)
+        assert cp.returncode == 2 and "agy is not installed" in cp.stderr, cp.stderr
+
+        worker = tmp_path / "worker.py"
+        worker.write_text('import pathlib\npathlib.Path("expected.txt").write_text("ok", encoding="utf-8")\n', encoding="utf-8")
+        manifest = {
+            "run_name": "no-agy",
+            "workdir": str(tmp_path / "work"),
+            "runs_dir": str(tmp_path / "runs"),
+            "max_parallel": 1,
+            "engine_cmd": [sys.executable, str(worker)],
+            "tasks": [{
+                "key": "t1",
+                "spec": "x",
+                "expect_files": ["expected.txt"],
+                "timeout_s": 30,
+                "check": f'"{sys.executable}" -c "import sys; sys.exit(0)"',
+            }],
+        }
+        m_file = tmp_path / "swarm.json"
+        m_file.write_text(json.dumps(manifest), encoding="utf-8")
+        cp = _run_cli(str(m_file), env=env)
+        assert cp.returncode == 0, cp.stderr
+        assert "PASS" in cp.stdout, cp.stdout
+
+
 if __name__ == "__main__":
     test_parse_usage()
     test_parse_usage_detail()
@@ -793,5 +846,7 @@ if __name__ == "__main__":
     test_lint_engine_field()
     test_active_runs_registered_and_cleared()
     test_active_runs_tolerates_garbage()
+    test_agy_missing_helper()
+    test_without_agy_cli_gives_clear_errors_and_engine_cmd_still_runs()
     print("OK")
     sys.exit(0)

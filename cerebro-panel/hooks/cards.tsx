@@ -4,6 +4,7 @@ const ACCENT = '#d97757'
 const GOOD = '#16a34a'
 const BAD = '#dc2626'
 const WARN = '#eab308'
+export const GEMINI = '#60a5fa'
 const INK = '#1c1917'
 // Quarter circles read clearly on desktop fonts and in the terminal.
 const SPIN = ['◐', '◓', '◑', '◒']
