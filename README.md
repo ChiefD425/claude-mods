@@ -6,7 +6,7 @@ Each plugin installs on its own, so take what you want. Only `agy` needs the Ant
 
 ## Why
 
-Easy turns ran at hard-turn effort, and new chats started from nothing. Work I handed to other agents stayed invisible until it finished. These plugins fix both.
+Easy turns ran at hard-turn effort, and new chats started from nothing. Work I handed to other agents stayed invisible until it finished. These plugins fix both. The handoff idea started with [a blog post I wrote in April](https://triforceagility.com/blog/the-session-handoff-my-new-favorite-skill).
 
 Numbers from my two machines, counted with `python mini_cerebro.py stats`. Since July 8th, 2026:
 
