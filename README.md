@@ -8,7 +8,14 @@ Each plugin installs on its own, so take what you want. Only `agy` needs the Ant
 
 Easy turns ran at hard-turn effort, and new chats started from nothing. Work I handed to other agents stayed invisible until it finished. These plugins fix both.
 
-Numbers from my two machines, counted with `python mini_cerebro.py stats`. Since July 8th, 2026, 415 swarm tasks have finished. 372 passed their check, and 327 of those passed on the first try. The other 45 passed on the retry. 43 failed. 12 more never finished, so I left them out. On my main machine, cache-keeper has written 139 handoff files.
+Numbers from my two machines, counted with `python mini_cerebro.py stats`. Since July 8th, 2026:
+
+- 415 swarm tasks finished.
+- 372 passed their check.
+- 327 of those passed on the first try, and the other 45 passed on the retry.
+- 43 failed.
+- 12 more never finished, so I left them out.
+- On my main machine, cache-keeper has written 139 handoff files.
 
 The counts per machine live in [stats.json](stats.json). That is one person's workload, not a benchmark. The runs on my main machine started under Ringer and moved to `mini_cerebro.py`. Nearly all of them used `agy`.
 
