@@ -107,6 +107,8 @@ A single task is just a one-task manifest, so use it for single tasks too.
   `{model}`, `{engine_args}` placeholders).
 - `python mini_cerebro.py lint swarm.json` prints findings about the manifest and exits 1 if there are any. A normal
   run prints the same findings as warnings and carries on. Run it first.
+- `python mini_cerebro.py stats [--runs-dir DIR] [--since YYYY-MM-DD] [--json]` summarizes saved run files: finished
+  tasks, passes (first try and after a retry), failures and tokens. It reads `~/.cerebro/runs` by default.
 - While a run is live it registers in `active-runs.json` next to `runs_dir`, and removes itself when it finishes.
 
 #### Run publishing and cerebro-panel
