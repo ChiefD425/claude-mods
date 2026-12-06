@@ -34,6 +34,16 @@
       "name": "session-capture",
       "source": "./session-capture",
       "description": "Writes a small handoff of every session after each reply (from context-mode's DB plus git, no model call) and hands the newest one to the next fresh session in the same project."
+    },
+    {
+      "name": "litedoc",
+      "source": "./litedoc",
+      "description": "Convert every PDF to Markdown once with litedoc-cli (github.com/0xovo/LiteDoc, MIT), then read the .md so repeat reads cost far fewer tokens."
+    },
+    {
+      "name": "context-weather",
+      "source": "./context-weather",
+      "description": "A band above the prompt that reports context-window fullness as weather."
     }
   ],
   "metadata": {

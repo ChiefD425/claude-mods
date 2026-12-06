@@ -5,8 +5,8 @@ turn, writes session handoffs for you, shows delegated agent work in a panel, an
 CLI (`agy`) as a checked worker.
 
 Easy turns shouldn't run at hard-turn effort, a fresh chat shouldn't start from nothing, and work you hand to
-other agents should be visible while it runs. These six plugins are what I use for that every day. Each installs
-on its own, so take only the ones you want. Only `agy` needs the Antigravity CLI; the other five work without it, and
+other agents should be visible while it runs. These eight plugins are what I use for that every day. Each installs
+on its own, so take only the ones you want. Only `agy` needs the Antigravity CLI; the other seven work without it, and
 `cerebro-panel` shows its Gemini parts only if the CLI is installed.
 
 ## Install
@@ -31,6 +31,8 @@ Code so the plugin loads. Swap `model-router` for any plugin below.
 | [`cerebro-panel`](cerebro-panel) | `/cerebro` shows or hides a pane with Claude sub-agents, live and recent swarm runs, and Claude usage. With `agy` installed it also lists direct `agy --print` calls as "Gemini subagents" and shows Gemini quota. It opens itself at session start. `/cerebro resume [n]` puts a saved session handoff in the prompt box. | Nothing; it works without `agy`, and the Gemini parts appear only if `agy` is installed. Reads `~/.cerebro/` |
 | [`agy`](agy) | Rules and spec-driven dispatch for `agy` as a skill, `agy-print.js` (logs each call for the panel), and [`mini_cerebro.py`](agy/skills/agy/scripts/mini_cerebro.py), a swarm runner that believes a task only when its check command exits 0 (set `engine_cmd` to drive another worker CLI). `python mini_cerebro.py lint swarm.json` checks a manifest; `python mini_cerebro.py swarm.json --max-parallel 2` runs it. [`example-swarm.json`](agy/skills/agy/scripts/example-swarm.json) is a starting manifest. | The `agy` CLI, installed and signed in; Python 3; Node; git |
 | [`mods-sync`](mods-sync) | At session start, in the background, pulls `~/triforce-mods`, `~/.claude/triforce-mods` and any clone listed in `~/.config/mods-sync/repos` (one path per line), then refreshes this marketplace and updates the installed plugins. Updates apply next session. | git, the `claude` CLI |
+| [`context-weather`](context-weather) | A band above the prompt that shows how full the context window is, as weather. | Nothing |
+| [`litedoc`](litedoc) | Optional. A skill that converts each PDF to Markdown once with [litedoc-cli](https://github.com/0xovo/LiteDoc), then reads the `.md` from then on, because the Markdown costs far fewer tokens than the PDF. | `litedoc-cli` (`pip install litedoc-cli`) and Playwright's Chromium |
 
 To turn `model-router`, `session-capture` or `cerebro-panel` off in every chat, put `{"model-router": false}`
 (or the plugin's name) in `~/.claude/mods/switches.json`.
@@ -81,6 +83,8 @@ for another agent loop, so don't build either on these plugins. Read the terms y
   [cache-keeper/CHANGES.md](cache-keeper/CHANGES.md) lists what I changed.
 - `cerebro-panel` also recognises runs from Nate B Jones's [Ringer](https://github.com/NateBJones-Projects/ringer).
   Ringer is PolyForm Shield 1.0.0 and is not included here. `mini_cerebro.py` is separate code of mine.
+- `litedoc` only wraps 0xovo's [LiteDoc](https://github.com/0xovo/LiteDoc) (MIT), which you install separately; the
+  skill instructions are mine.
 - Everything else is MIT, copyright Fred Deichler. See [LICENSE](LICENSE).
 
 Report bugs as [GitHub issues](https://github.com/ChiefD425/triforce-mods/issues).
