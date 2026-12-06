@@ -15,7 +15,7 @@ Easy turns ran at hard-turn effort. New chats started from nothing. Work I hande
 
 Numbers from my own machine, counted with `python mini_cerebro.py stats`. Since July 8th, 2026, 326 swarm tasks have finished. 294 passed their check, and 256 of those passed on the first try. The other 38 passed on the retry. 32 failed. 12 more never finished, so I left them out. cache-keeper has written 139 handoff files.
 
-That is one person's workload, not a benchmark. The runs started under Ringer and moved to `mini_cerebro.py`, and nearly all of them used `agy`.
+The counts per machine live in [stats.json](stats.json). That is one person's workload, not a benchmark. The runs started under Ringer and moved to `mini_cerebro.py`, and nearly all of them used `agy`.
 
 ## Install
 

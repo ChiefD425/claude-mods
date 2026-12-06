@@ -1,0 +1,40 @@
+{
+  "machines": {
+    "main": {
+      "after_retry": 38,
+      "engines": {
+        "agy": 332,
+        "codex": 5,
+        "dsk": 1
+      },
+      "failed": 32,
+      "finished": 326,
+      "first_try": 256,
+      "passed": 294,
+      "runs": 228,
+      "since": "2026-07-08",
+      "tasks": 338,
+      "tokens": 41407002,
+      "unfinished": 12,
+      "updated": "2026-12-06"
+    }
+  },
+  "total": {
+    "after_retry": 38,
+    "engines": {
+      "agy": 332,
+      "codex": 5,
+      "dsk": 1
+    },
+    "failed": 32,
+    "finished": 326,
+    "first_try": 256,
+    "passed": 294,
+    "runs": 228,
+    "since": "2026-07-08",
+    "tasks": 338,
+    "tokens": 41407002,
+    "unfinished": 12
+  },
+  "updated": "2026-12-06"
+}
