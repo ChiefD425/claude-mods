@@ -1,6 +1,6 @@
 {
   "name": "litedoc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Convert every PDF to Markdown once with litedoc-cli (github.com/0xovo/LiteDoc, MIT), then read the .md so repeat reads cost far fewer tokens.",
   "author": {
     "name": "Fred Deichler"

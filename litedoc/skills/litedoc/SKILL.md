@@ -6,7 +6,7 @@ description: Use whenever a PDF comes up (user attaches, names, downloads or lin
 # litedoc: PDF to Markdown, once
 
 Standing rule: never read a PDF directly more than once. Convert it, then reference the `.md`.
-Source: https://github.com/0xovo/LiteDoc (MIT, `litedoc-cli` 3.3.0, installed via pip, uses Playwright's Chromium).
+Source: https://github.com/0xovo/LiteDoc (MIT, `litedoc-cli` 3.5.0, installed via pip, uses Playwright's Chromium).
 Measured: a 60-page, 17.5 MB benefits guide became a 100 KB `.md`.
 
 ## Setup (once per machine)
@@ -32,15 +32,15 @@ litedoc --version
 
 | Need | Flag |
 |---|---|
-| Only some pages | `--pages "1-5,10"` (a partial `.md` is not a cache hit for the full file: name it `<name>.p1-5.md` via `-o` to a temp dir and rename) |
-| Scanned or broken-font pages | `--ocr` |
+| Only some pages | Split the PDF first (for example with `pypdf`), then convert the slice. `--pages` wrote an empty file in litedoc-cli 3.5.0. A partial `.md` is not a cache hit for the full file, so name it `<name>.p1-5.md` |
+| Scanned, image-only or broken-font pages | `--ocr`. Without it an image-only deck converts to almost nothing. With it, 19 slides took about 160 s |
 | Figures and charts | `--images "<dir>/images"` |
 | Layout, coordinates, tables as rows | `--json` |
 | Many PDFs | `litedoc convert a.pdf b.pdf -o out/` |
 
 ## Where it fails
 
-Side-by-side blocks (invoice headers) interleave, scanned math and tables are rough (Tesseract), and designed layouts (posters, magazines) come out messy. When the `.md` looks wrong for the pages that matter, read those pages from the PDF with the `pdf` skill instead and say so. Pages litedoc flags as low confidence are marked in the output.
+Image-only PDFs convert to almost nothing without `--ocr`. Side-by-side blocks (invoice headers) and multi-column infographic pages interleave, scanned math and tables are rough (Tesseract), and designed layouts (posters, magazines) come out messy. When the `.md` looks wrong for the pages that matter, read those pages from the PDF with the `pdf` skill instead and say so. Pages litedoc flags as low confidence are marked in the output.
 
 ## Not for
 
