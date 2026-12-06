@@ -1,5 +1,21 @@
 {
   "machines": {
+    "hp": {
+      "after_retry": 7,
+      "engines": {
+        "agy": 89
+      },
+      "failed": 11,
+      "finished": 89,
+      "first_try": 71,
+      "passed": 78,
+      "runs": 31,
+      "since": "2026-10-11",
+      "tasks": 89,
+      "tokens": 31634183,
+      "unfinished": 0,
+      "updated": "2026-12-06"
+    },
     "main": {
       "after_retry": 38,
       "engines": {
@@ -20,20 +36,20 @@
     }
   },
   "total": {
-    "after_retry": 38,
+    "after_retry": 45,
     "engines": {
-      "agy": 332,
+      "agy": 421,
       "codex": 5,
       "dsk": 1
     },
-    "failed": 32,
-    "finished": 326,
-    "first_try": 256,
-    "passed": 294,
-    "runs": 228,
+    "failed": 43,
+    "finished": 415,
+    "first_try": 327,
+    "passed": 372,
+    "runs": 259,
     "since": "2026-07-08",
-    "tasks": 338,
-    "tokens": 41407002,
+    "tasks": 427,
+    "tokens": 73041185,
     "unfinished": 12
   },
   "updated": "2026-12-06"
