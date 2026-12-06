@@ -27,7 +27,7 @@ claude plugin install model-router@triforce-mods
 claude plugin list
 ```
 
-The list should show `model-router@triforce-mods`, version 1.0.0, enabled. Claude Code may say "options not yet set". Every option has a default, and `/plugin configure model-router@triforce-mods` changes them. Restart Claude Code so the plugin loads. Swap `model-router` for any plugin below.
+The list should show `model-router@triforce-mods` as enabled. Claude Code may say "options not yet set". Every option has a default, and `/plugin configure model-router@triforce-mods` changes them. Restart Claude Code so the plugin loads. Swap `model-router` for any plugin below.
 
 ## The plugins
 
@@ -40,7 +40,7 @@ The list should show `model-router@triforce-mods`, version 1.0.0, enabled. Claud
 | [`agy`](agy) | Rules and spec-driven dispatch for `agy`, as a skill. `agy-print.js` logs each call for the panel. [`mini_cerebro.py`](agy/skills/agy/scripts/mini_cerebro.py) is a swarm runner that trusts a task only when its check command exits 0. Set `engine_cmd` to drive another worker CLI. `python mini_cerebro.py lint swarm.json` checks a manifest. `python mini_cerebro.py swarm.json --max-parallel 2` runs it. `python mini_cerebro.py stats` sums up your finished runs. [`example-swarm.json`](agy/skills/agy/scripts/example-swarm.json) is a starting manifest. | The `agy` CLI (installed and signed in), Python 3, Node, git |
 | [`mods-sync`](mods-sync) | At session start, in the background, pulls `~/triforce-mods`, `~/.claude/triforce-mods` and any clone listed in `~/.config/mods-sync/repos` (one path per line). Then it refreshes this marketplace and updates your installed plugins. Updates apply next session. | git, the `claude` CLI |
 | [`context-weather`](context-weather) | A band above the prompt that shows how full the context window is, as weather. | Nothing |
-| [`litedoc`](litedoc) | Optional. A skill that converts each PDF to Markdown once with [litedoc-cli](https://github.com/0xovo/LiteDoc), then reads the `.md` from then on. The Markdown costs far fewer tokens than the PDF. | `litedoc-cli` (`pip install litedoc-cli`) and Playwright's Chromium |
+| [`litedoc`](litedoc) | Optional. A skill that converts each PDF to Markdown once with [litedoc-cli](https://github.com/0xovo/LiteDoc), then reads the `.md` from then on. The Markdown costs far fewer tokens than the PDF. In my test a 28-page, 1.7 MB report became 72 KB of Markdown in 5 seconds. Image-only PDFs, like slide decks exported as pictures, need `--ocr`. | `litedoc-cli` (`pip install litedoc-cli`) and Playwright's Chromium |
 
 To turn `model-router`, `session-capture` or `cerebro-panel` off in every chat, add `{"model-router": false}` (or the plugin's name) to `~/.claude/mods/switches.json`.
 
