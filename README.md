@@ -6,11 +6,11 @@ Each plugin installs on its own, so take what you want. Only `agy` needs the Ant
 
 ## Why
 
-Easy turns ran at hard-turn effort. New chats started from nothing. Work I handed to other agents was invisible until it finished. These plugins fix each of those.
+Easy turns ran at hard-turn effort, and new chats started from nothing. Work I handed to other agents stayed invisible until it finished. These plugins fix both.
 
-Numbers from my own machine, counted with `python mini_cerebro.py stats`. Since July 8th, 2026, 326 swarm tasks have finished. 294 passed their check, and 256 of those passed on the first try. The other 38 passed on the retry. 32 failed. 12 more never finished, so I left them out. cache-keeper has written 139 handoff files.
+Numbers from my two machines, counted with `python mini_cerebro.py stats`. Since July 8th, 2026, 415 swarm tasks have finished. 372 passed their check, and 327 of those passed on the first try. The other 45 passed on the retry. 43 failed. 12 more never finished, so I left them out. On my main machine, cache-keeper has written 139 handoff files.
 
-The counts per machine live in [stats.json](stats.json). That is one person's workload, not a benchmark. The runs started under Ringer and moved to `mini_cerebro.py`, and nearly all of them used `agy`.
+The counts per machine live in [stats.json](stats.json). That is one person's workload, not a benchmark. The runs on my main machine started under Ringer and moved to `mini_cerebro.py`. Nearly all of them used `agy`.
 
 ## Install
 
@@ -26,7 +26,7 @@ The list should show `model-router@triforce-mods`, version 1.0.0, enabled. Claud
 
 | Plugin | What it does | Needs |
 | --- | --- | --- |
-| [`model-router`](model-router) | Sorts each turn as mechanical, ordinary or hard and sets reasoning effort to match. Logs every decision to `~/.claude/mods/model-router/`, never prompt text. It can switch the model too. That is off by default, because a model switch resets the prompt cache. | Nothing |
+| [`model-router`](model-router) | Sorts each turn by difficulty (mechanical, ordinary, hard) and sets reasoning effort to match. Logs every decision to `~/.claude/mods/model-router/`, never prompt text. It can switch the model too. That is off by default, because a model switch resets the prompt cache. | Nothing |
 | [`cache-keeper`](cache-keeper) | Nate Herk's Cache Keeper plus my auto handoff. Before the prompt cache expires, an idle chat over 150k tokens writes its own handoff. `/handoff` writes one on demand, so you can clear the chat and pick up from it. `/cache autohandoff on\|off` flips the automatic one. [Sync between machines](#syncing-handoffs-between-machines) is optional. | Nothing, or git if you sync |
 | [`session-capture`](session-capture) | Writes a small handoff after every reply. It reads context-mode's database and git, with no model call. The next fresh chat in the same project gets the newest one. Automatic. | Python 3, git, the [context-mode](https://github.com/mksglu/context-mode) plugin |
 | [`cerebro-panel`](cerebro-panel) | `/cerebro` shows or hides a pane: Claude sub-agents, live and recent swarm runs, Claude usage. With `agy` installed it also lists direct `agy --print` calls as "Gemini subagents" and shows Gemini quota. It opens itself at session start. `/cerebro resume [n]` puts a saved handoff in the prompt box. | Nothing. It works without `agy`, and the Gemini parts need it. Reads `~/.cerebro/` |
@@ -68,7 +68,7 @@ git must already be able to commit and reach the repo without prompting. Sync ru
 
 ## About
 
-I'm Fred Deichler. I write and speak about agile and AI adoption at [Triforce Agility](https://triforceagility.com). These started as my own setup, and I use all of them.
+I'm a Scrum Master and Agile Coach by background, and now a Delivery Excellence Lead. I write and speak about agile and AI adoption, and my site is [triforceagility.com](https://triforceagility.com). These started as my own setup, and I use all of them.
 
 ## Credits and licence
 
