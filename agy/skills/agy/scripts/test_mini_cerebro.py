@@ -821,6 +821,59 @@ def test_without_agy_cli_gives_clear_errors_and_engine_cmd_still_runs():
         assert "PASS" in cp.stdout, cp.stdout
 
 
+def _write_runs(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    (runs / "a.json").write_text(json.dumps({
+        "run_id": "a", "started_at": "2026-07-08T10:00:00Z", "tokens": 1000,
+        "tasks": [
+            {"key": "a1", "engine": "agy", "status": "pass", "verdict": "PASS", "attempts": 1},
+            {"key": "a2", "engine": "agy", "status": "pass", "verdict": "PASS", "attempts": 2},
+            {"key": "a3", "engine": "codex", "status": "fail", "verdict": "FAIL", "attempts": 2},
+            {"key": "a4", "engine": "agy", "status": "running", "verdict": None, "attempts": 1},
+        ]}), encoding="utf-8")
+    (runs / "b.json").write_text(json.dumps({
+        "run_id": "b", "started_at": "2026-12-01T10:00:00Z", "tokens": 500,
+        "tasks": [
+            {"key": "b1", "engine": "agy", "status": "done", "verdict": "PASS", "attempts": 1},
+            {"key": "b2", "engine": "agy", "status": "failed", "verdict": "FAIL", "attempts": 2},
+            {"key": "b3", "engine": "agy", "status": "failed", "verdict": "TIMEOUT", "attempts": 1},
+        ]}), encoding="utf-8")
+    (runs / "bad.json").write_text("not json", encoding="utf-8")
+    (runs / "notes.txt").write_text("ignored", encoding="utf-8")
+    return runs
+
+
+def test_compute_stats():
+    with tempfile.TemporaryDirectory() as tmp:
+        runs = _write_runs(pathlib.Path(tmp))
+        s = mini_cerebro.compute_stats(str(runs))
+        assert s == {"runs": 2, "since": "2026-07-08", "tasks": 7, "finished": 6, "unfinished": 1, "passed": 3,
+                     "first_try": 2, "after_retry": 1, "failed": 3, "tokens": 1500, "engines": {"agy": 6, "codex": 1}}, s
+        s = mini_cerebro.compute_stats(str(runs), since="2026-11-01")
+        assert (s["runs"], s["tasks"], s["passed"], s["failed"], s["since"]) == (1, 3, 1, 2, "2026-12-01"), s
+        s = mini_cerebro.compute_stats(str(runs / "missing"))
+        assert s["runs"] == 0 and s["tasks"] == 0 and s["since"] is None, s
+
+
+def test_stats_cli():
+    with tempfile.TemporaryDirectory() as tmp:
+        runs = _write_runs(pathlib.Path(tmp))
+        cp = _run_cli("stats", "--runs-dir", str(runs))
+        assert cp.returncode == 0, cp.stderr
+        assert "Runs: 2 (since 2026-07-08)" in cp.stdout, cp.stdout
+        assert "Passed: 3 (50.0% of finished)" in cp.stdout, cp.stdout
+        assert "first try: 2 (33.3% of finished)" in cp.stdout, cp.stdout
+        assert "Tokens: 1,500" in cp.stdout, cp.stdout
+        assert "Engines: agy 6, codex 1" in cp.stdout, cp.stdout
+        cp = _run_cli("stats", "--runs-dir", str(runs), "--json")
+        assert json.loads(cp.stdout)["passed"] == 3, cp.stdout
+        cp = _run_cli("stats", "--runs-dir", str(runs), "--since", "2026-11-01")
+        assert "Runs: 1 (since 2026-12-01)" in cp.stdout, cp.stdout
+        cp = _run_cli("stats", "--runs-dir", str(pathlib.Path(tmp) / "none"))
+        assert cp.returncode == 0 and "No runs found" in cp.stdout, cp.stdout
+
+
 if __name__ == "__main__":
     test_parse_usage()
     test_parse_usage_detail()
@@ -848,5 +901,7 @@ if __name__ == "__main__":
     test_active_runs_tolerates_garbage()
     test_agy_missing_helper()
     test_without_agy_cli_gives_clear_errors_and_engine_cmd_still_runs()
+    test_compute_stats()
+    test_stats_cli()
     print("OK")
     sys.exit(0)

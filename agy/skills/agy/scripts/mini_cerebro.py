@@ -597,9 +597,110 @@ def agy_missing(m):
     return isinstance(m, dict) and "engine_cmd" not in m and shutil.which("agy") is None
 
 
+def compute_stats(runs_dir, since=None):
+    """Summarize the run files in runs_dir. since is an optional 'YYYY-MM-DD'; runs that started earlier are skipped."""
+    runs = tasks = passed = first_try = after_retry = failed = unfinished = tokens = 0
+    earliest = None
+    engines = {}
+    root = pathlib.Path(os.path.expanduser(runs_dir))
+    try:
+        files = sorted(root.glob("*.json")) if root.is_dir() else []
+    except OSError:
+        files = []
+    for path in files:
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        started_at = data.get("started_at")
+        if isinstance(started_at, str) and len(started_at) >= 10:
+            start_date = started_at[:10]
+        else:
+            try:
+                start_date = datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
+            except OSError:
+                continue
+        if since and start_date < since:
+            continue
+        runs += 1
+        if earliest is None or start_date < earliest:
+            earliest = start_date
+        tok = data.get("tokens")
+        if isinstance(tok, (int, float)) and not isinstance(tok, bool):
+            tokens += int(tok)
+        task_list = data.get("tasks")
+        if not isinstance(task_list, list):
+            continue
+        for task in task_list:
+            if not isinstance(task, dict):
+                continue
+            tasks += 1
+            eng = task.get("engine") or "unknown"
+            engines[eng] = engines.get(eng, 0) + 1
+            verdict = task.get("verdict")
+            status = task.get("status")
+            if verdict == "PASS" or status in ("pass", "passed", "done"):
+                passed += 1
+                if task.get("attempts") == 1:
+                    first_try += 1
+                else:
+                    after_retry += 1
+            elif verdict in ("FAIL", "TIMEOUT") or status in ("fail", "failed"):
+                failed += 1
+            else:
+                unfinished += 1
+    return {
+        "runs": runs,
+        "since": earliest,
+        "tasks": tasks,
+        "finished": passed + failed,
+        "unfinished": unfinished,
+        "passed": passed,
+        "first_try": first_try,
+        "after_retry": after_retry,
+        "failed": failed,
+        "tokens": tokens,
+        "engines": engines,
+    }
+
+
+def format_stats(s, runs_dir):
+    """Plain-text report for compute_stats output."""
+    if s["runs"] == 0:
+        return f"No runs found in {runs_dir}"
+    finished = s["finished"]
+    pct = lambda x: f"{100 * x / finished:.1f}" if finished else "0.0"
+    eng_str = ", ".join(
+        f"{name} {count}"
+        for name, count in sorted(s["engines"].items(), key=lambda kv: (-kv[1], kv[0]))
+    ) if s["engines"] else "none"
+    return "\n".join([
+        f"Runs: {s['runs']} (since {s['since']})",
+        f"Tasks: {s['tasks']} ({finished} finished, {s['unfinished']} unfinished)",
+        f"Passed: {s['passed']} ({pct(s['passed'])}% of finished)",
+        f"  first try: {s['first_try']} ({pct(s['first_try'])}% of finished)",
+        f"  after a retry: {s['after_retry']}",
+        f"Failed: {s['failed']}",
+        f"Tokens: {s['tokens']:,}",
+        f"Engines: {eng_str}",
+    ])
+
+
 def main():
     # A Windows console is cp1252: check output (e.g. claude's ❯) would crash the summary print.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if len(sys.argv) > 1 and sys.argv[1] == "stats":
+        runs_dir = sys.argv[sys.argv.index("--runs-dir") + 1] if "--runs-dir" in sys.argv else "~/.cerebro/runs"
+        since = sys.argv[sys.argv.index("--since") + 1] if "--since" in sys.argv else None
+        s = compute_stats(runs_dir, since)
+        if "--json" in sys.argv:
+            print(json.dumps(s, indent=2))
+        else:
+            print(format_stats(s, runs_dir))
+        sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "lint":
         if len(sys.argv) < 3 or sys.argv[2] == "--max-parallel":
             print("usage: mini_cerebro.py lint <manifest.json> [--max-parallel N]", file=sys.stderr)

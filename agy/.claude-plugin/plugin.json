@@ -1,6 +1,6 @@
 {
   "name": "agy",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "The agy (Antigravity CLI) workflow: rules and spec-driven dispatch as a skill, the mini_cerebro swarm runner, and a wrapper that logs each call for Cerebro.",
   "author": {
     "name": "Fred Deichler"

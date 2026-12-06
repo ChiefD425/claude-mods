@@ -9,6 +9,14 @@ other agents should be visible while it runs. These eight plugins are what I use
 on its own, so take only the ones you want. Only `agy` needs the Antigravity CLI; the other seven work without it, and
 `cerebro-panel` shows its Gemini parts only if the CLI is installed.
 
+## Why
+
+Easy turns ran at hard-turn effort. New chats started from nothing. Work I handed to other agents was invisible until it finished. These plugins are my fix for each.
+
+Numbers from my own machine, counted with `python mini_cerebro.py stats`. Since July 8th, 2026, 326 swarm tasks have finished. 294 passed their check, and 256 of those passed on the first try. The other 38 passed on the retry. 32 failed. 12 more never finished, so I left them out. cache-keeper has written 139 handoff files.
+
+That is one person's workload, not a benchmark. The runs started under Ringer and moved to `mini_cerebro.py`, and nearly all of them used `agy`.
+
 ## Install
 
 ```sh
@@ -29,7 +37,7 @@ Code so the plugin loads. Swap `model-router` for any plugin below.
 | [`cache-keeper`](cache-keeper) | Nate Herk's Cache Keeper plus auto handoff: before the prompt cache expires, an idle chat over 150k tokens writes its own session handoff. `/handoff` writes one on demand so you can clear the chat and continue from it; `/cache autohandoff on\|off` turns the automatic one on or off. Optional [sync between machines](#syncing-handoffs-between-machines). | Nothing; git for sync |
 | [`session-capture`](session-capture) | Writes a small handoff after every reply, from context-mode's database plus git (no model call), and gives the newest one to the next fresh chat in the same project. Automatic. | Python 3, git, the [context-mode](https://github.com/mksglu/context-mode) plugin |
 | [`cerebro-panel`](cerebro-panel) | `/cerebro` shows or hides a pane with Claude sub-agents, live and recent swarm runs, and Claude usage. With `agy` installed it also lists direct `agy --print` calls as "Gemini subagents" and shows Gemini quota. It opens itself at session start. `/cerebro resume [n]` puts a saved session handoff in the prompt box. | Nothing; it works without `agy`, and the Gemini parts appear only if `agy` is installed. Reads `~/.cerebro/` |
-| [`agy`](agy) | Rules and spec-driven dispatch for `agy` as a skill, `agy-print.js` (logs each call for the panel), and [`mini_cerebro.py`](agy/skills/agy/scripts/mini_cerebro.py), a swarm runner that believes a task only when its check command exits 0 (set `engine_cmd` to drive another worker CLI). `python mini_cerebro.py lint swarm.json` checks a manifest; `python mini_cerebro.py swarm.json --max-parallel 2` runs it. [`example-swarm.json`](agy/skills/agy/scripts/example-swarm.json) is a starting manifest. | The `agy` CLI, installed and signed in; Python 3; Node; git |
+| [`agy`](agy) | Rules and spec-driven dispatch for `agy` as a skill, `agy-print.js` (logs each call for the panel), and [`mini_cerebro.py`](agy/skills/agy/scripts/mini_cerebro.py), a swarm runner that believes a task only when its check command exits 0 (set `engine_cmd` to drive another worker CLI). `python mini_cerebro.py lint swarm.json` checks a manifest; `python mini_cerebro.py swarm.json --max-parallel 2` runs it; `python mini_cerebro.py stats` sums up your finished runs. [`example-swarm.json`](agy/skills/agy/scripts/example-swarm.json) is a starting manifest. | The `agy` CLI, installed and signed in; Python 3; Node; git |
 | [`mods-sync`](mods-sync) | At session start, in the background, pulls `~/triforce-mods`, `~/.claude/triforce-mods` and any clone listed in `~/.config/mods-sync/repos` (one path per line), then refreshes this marketplace and updates the installed plugins. Updates apply next session. | git, the `claude` CLI |
 | [`context-weather`](context-weather) | A band above the prompt that shows how full the context window is, as weather. | Nothing |
 | [`litedoc`](litedoc) | Optional. A skill that converts each PDF to Markdown once with [litedoc-cli](https://github.com/0xovo/LiteDoc), then reads the `.md` from then on, because the Markdown costs far fewer tokens than the PDF. | `litedoc-cli` (`pip install litedoc-cli`) and Playwright's Chromium |
@@ -76,6 +84,10 @@ secrets and everything else in a handoff is uploaded, so keep the repository pri
 [terms](https://antigravity.google/terms) permit (clause 6, as of December 2026). They never read or forward its
 credentials. The terms ban using Antigravity's OAuth tokens outside its runtime and using it as a raw model proxy
 for another agent loop, so don't build either on these plugins. Read the terms yourself before relying on this.
+
+## About
+
+I'm Fred Deichler. I write and speak about agile and AI adoption at [Triforce Agility](https://triforceagility.com). These started as my own setup, and I use all of them.
 
 ## Credits and licence
 
