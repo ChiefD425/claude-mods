@@ -37,11 +37,22 @@ function logCall(obj) {
   }
 }
 
+// A "@/tmp/.../spec.md" prompt says nothing in the Cerebro card: show the spec's first line instead.
+function cardHead(arg) {
+  if (!arg.startsWith("@")) return arg;
+  try {
+    const first = fs.readFileSync(arg.slice(1), "utf8").split("\n").find((l) => l.trim()) || "";
+    return first.replace(/^\s*(\[[^\]]*\]\s*)+/, "").trim() || arg;
+  } catch {
+    return arg;
+  }
+}
+
 function main() {
   const callId = process.pid + "-" + Date.now();
   const args = process.argv.slice(2);
   const printIdx = args.findIndex((a) => a === "--print" || a === "-p");
-  const head = printIdx === -1 ? "" : (args[printIdx + 1] || "").replace(/\s+/g, " ").slice(0, 140);
+  const head = printIdx === -1 ? "" : cardHead(args[printIdx + 1] || "").replace(/\s+/g, " ").slice(0, 140);
   const modelIdx = args.indexOf("--model");
   const model = modelIdx >= 0 ? (args[modelIdx + 1] || "") : "";
   const cwd = process.cwd();
