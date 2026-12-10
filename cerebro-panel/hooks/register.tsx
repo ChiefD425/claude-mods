@@ -367,8 +367,7 @@ export function buildDirectCalls(
       let ancestor = psRowsByPid.get(row.ppid)
       let underCerebro = false
       for (let depth = 0; ancestor && depth < 4; depth++) {
-        // Match both the upstream ringer.py and the mini_cerebro.py stand-in.
-        if (ancestor.args.includes('ringer.py') || ancestor.args.includes('mini_cerebro.py')) {
+        if (ancestor.args.includes('mini_cerebro.py')) {
           underCerebro = true
           break
         }

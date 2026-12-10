@@ -135,7 +135,7 @@ test('buildDirectCalls: live bare agy row', () => {
 
 test('buildDirectCalls: hides agy launched by Cerebro through the wrapper', () => {
   const ps = `  PID  PPID ELAPSED COMMAND
-  100     1      60 python3 /home/user/cerebro/ringer.py run swarm.json
+  100     1      60 python3 /opt/agy/scripts/mini_cerebro.py swarm.json
   200   100      45 node /home/user/agy/bin/agy-print.js --model gemini-4-hydrogen-low --print @spec.md
   300   200      44 /usr/bin/agy --model gemini-4-hydrogen-low --print @spec.md
 `
@@ -174,7 +174,7 @@ test('buildDirectCalls: etime-formatted row parses elapsedS', () => {
 
 test('buildDirectCalls: cerebro-child agy row is excluded', () => {
   const ps = `  PID  PPID ELAPSED COMMAND
-  500     1     120 python3 ./ringer.py run /tmp
+  500     1     120 python3 ./mini_cerebro.py /tmp/swarm.json
   501   500      30 /home/user/.local/bin/agy --model sonnet --print cerebro task
 `
   const calls = buildDirectCalls(ps, '', 100000)

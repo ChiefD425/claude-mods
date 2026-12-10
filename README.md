@@ -84,7 +84,6 @@ I write and speak about agile and AI adoption, and my site is [triforceagility.c
 ## Credits and licence
 
 - `cache-keeper` is [Nate Herk's Cache Keeper](cache-keeper/LICENSE) (MIT) with my auto handoff and sync added. [cache-keeper/CHANGES.md](cache-keeper/CHANGES.md) lists what I changed.
-- `cerebro-panel` also recognises runs from Nate B Jones's [Ringer](https://github.com/NateBJones-Projects/ringer). Ringer is PolyForm Shield 1.0.0 and isn't included here. `mini_cerebro.py` is separate code of mine.
 - `litedoc` wraps 0xovo's [LiteDoc](https://github.com/0xovo/LiteDoc) (MIT). You install that separately. The skill instructions are mine.
 - Everything else is MIT, copyright Fred Deichler. See [LICENSE](LICENSE).
 
