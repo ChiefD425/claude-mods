@@ -17,7 +17,7 @@ Numbers from my two machines, counted with `python mini_cerebro.py stats`. Since
 - 12 more never finished, so I left them out.
 - On my main machine, cache-keeper has written 139 handoff files.
 
-The counts per machine live in [stats.json](stats.json). That is one person's workload, not a benchmark. The runs on my main machine started under Ringer and moved to `mini_cerebro.py`. Nearly all of them used `agy`.
+The counts per machine live in [stats.json](stats.json). That is one person's workload, not a benchmark. The runs were made with `mini_cerebro.py`, nearly all of them using `agy`.
 
 ## Install
 
